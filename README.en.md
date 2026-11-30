@@ -61,6 +61,7 @@ Weave is a full-stack blog / content platform built as a pnpm monorepo. It consi
 git clone <repository-url>
 cd weave
 pnpm install
+pnpm build:packages
 ```
 
 ### 2. Prepare environment variables
@@ -73,9 +74,9 @@ Key variables:
 | -------------------------------------------- | ------------------------------------------------------------- |
 | `MYSQL_*`                                    | MySQL connection settings (host, port, database, credentials) |
 | `JWT_SECRET` / `JWT_EXPIRES_IN`              | JWT secret and expiry                                         |
-| `NITRO_PORT`                                 | Client port (default 8080)                                    |
-| `VITE_PORT`                                  | Admin port (default 8081)                                     |
-| `SERVER_PORT`                                | Server port (default 8082)                                    |
+| `NITRO_PORT`                                 | Client port                                                   |
+| `VITE_PORT`                                  | Admin port                                                    |
+| `SERVER_PORT`                                | Server port                                                   |  
 | `CLIENT_CORS_ORIGINS` / `ADMIN_CORS_ORIGINS` | CORS allowlists                                               |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD`          | Admin dashboard credentials                                   |
 

@@ -61,6 +61,7 @@ Weave 是一个采用 pnpm monorepo 架构的全栈博客 / 内容平台，包�
 git clone <repository-url>
 cd weave
 pnpm install
+pnpm build:packages
 ```
 
 ### 2. 准备环境变量
@@ -69,15 +70,15 @@ pnpm install
 
 主要配置项：
 
-| 变量                                         | 说明                                         |
-| -------------------------------------------- | -------------------------------------------- |
-| `MYSQL_*`                                    | MySQL 连接信息（主机、端口、库名、账号密码） |
-| `JWT_SECRET` / `JWT_EXPIRES_IN`              | JWT 密钥与过期时间                           |
-| `NITRO_PORT`                                 | 前台端口（默认 8080）                        |
-| `VITE_PORT`                                  | 管理后台端口（默认 8081）                    |
-| `SERVER_PORT`                                | 后端端口（默认 8082）                        |
-| `CLIENT_CORS_ORIGINS` / `ADMIN_CORS_ORIGINS` | CORS 白名单                                  |
-| `ADMIN_USERNAME` / `ADMIN_PASSWORD`          | 管理后台登录账号                             |
+| 变量                                         | 说明                                           |
+| -------------------------------------------- | --------------------------------------------  |
+| `MYSQL_*`                                    | MySQL 连接信息（主机、端口、库名、账号密码）      |
+| `JWT_SECRET` / `JWT_EXPIRES_IN`              | JWT 密钥与过期时间                              |
+| `NITRO_PORT`                                 | 前台端口                                       |
+| `VITE_PORT`                                  | 管理后台端口                                    |
+| `SERVER_PORT`                                | 后端端口                                       |
+| `CLIENT_CORS_ORIGINS` / `ADMIN_CORS_ORIGINS` | CORS 白名单                                    |
+| `ADMIN_USERNAME` / `ADMIN_PASSWORD`          | 管理后台登录账号                                |
 
 ### 3. 启动 MySQL
 

@@ -1,0 +1,53 @@
+@import "tailwindcss";
+
+:root {
+  /* 字体 */
+  --font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+
+  /* 背景 */
+  --bg-1: #000000;
+  --bg-2: #0a0a0a;
+
+  /* 遮罩 */
+  --mask: #000000;
+
+  /* 表面 */
+  --surface: #fafafa;
+
+  /* 边框 */
+  --border: #e5e5e5;
+
+  /* 分隔线 */
+  --division: #808080;
+
+  /* 文本 */
+  --title: #fafafa;
+  --content: #d4d4d4;
+  --tip: #a3a3a3;
+
+  /* 文本反转 */
+  --title-reversal: #0a0a0a;
+  --content-reversal: #404040;
+  --tip-reversal: #737373;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-family);
+}
+
+ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+::-webkit-scrollbar {
+  display: none;
+}

@@ -1,0 +1,23 @@
+services:
+  mysql:
+    image: mysql:9.7
+    container_name: weave-mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_USER: ${MYSQL_USER_NAME}
+      MYSQL_PASSWORD: ${MYSQL_USER_PASSWORD}
+      TZ: Asia/Shanghai
+    ports:
+      - "127.0.0.1:3306:3306"
+    volumes:
+      - weave-volume:/var/lib/mysql
+    networks:
+      - weave-network
+volumes:
+  weave-volume:
+    name: weave-volume
+networks:
+  weave-network:
+    driver: bridge

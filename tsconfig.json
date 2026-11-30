@@ -1,0 +1,80 @@
+{
+  // @refer: https://www.typescriptlang.org/zh/tsconfig/
+  "compilerOptions": {
+    // 模块解析策略：决定 TS 如何根据 import 路径查找模块文件
+    // 枚举值：
+    //   - "classic"     ：TS 1.6 之前的旧策略，不关心 node_modules，几乎不再使用
+    //   - "node"        ：传统 Node CJS 解析，支持 node_modules 向上查找、扩展名补全
+    //   - "node16" / "nodenext"：严格 Node 解析，CJS/ESM 分流，要求文件扩展名
+    //   - "bundler"     ：面向打包工具(Vite/webpack/esbuild)，最宽松，允许省略扩展名与 import 路径重写
+    "moduleResolution": "bundler",
+
+    // 生成的 JS 模块系统：决定编译产物中 import/export 的形式
+    // 枚举值： "commonjs" | "amd" | "system" | "umd" | "node16" | "nodenext" |
+    //          "es3" | "es6"/"es2015" | "es2020" | "es2022" | "esnext" ...
+    "module": "esnext",
+
+    // 编译目标 JS 版本：决定输出语法降级到哪个 ES 版本
+    // 枚举值： "es3" | "es5" | "es6"/"es2015" | "es2016"~"es2022" | "esnext"
+    "target": "esnext",
+
+    // 编译期可用的内置库（影响全局类型，如 Promise、Array、DOM API）
+    // 枚举值（可组合）： "ES5" | "ES6"/"ES2015" | ... | "ESNext" |
+    //                   "DOM" | "DOM.Iterable" | "WebWorker" | "ScriptHost" 等
+    // 当前仅含 ESNext，不含 DOM —— 表示这是纯 TS/Node 环境，非浏览器环境
+    "lib": ["ESNext"],
+
+    // 是否生成 .js.map 源映射文件，便于调试器映射回 TS 源码
+    // 枚举值： true | false
+    "sourceMap": true,
+
+    // 是否为每个 .ts 生成对应的 .d.ts 声明文件，发布类库时使用
+    // 枚举值： true | false
+    "declaration": true,
+
+    // 是否为 .d.ts 生成 .d.ts.map，让 IDE 跳转能定位回 .ts 源码
+    // 枚举值： true | false
+    "declarationMap": true,
+
+    // 索引签名访问结果自动加 | undefined，避免 arr[i] 或 obj[k] 误当作必定存在
+    // 枚举值： true | false
+    "noUncheckedIndexedAccess": true,
+
+    // 严格区分「可选属性 ?」与「值为 undefined」，禁止把 undefined 显式赋给可选属性
+    // 枚举值： true | false
+    "exactOptionalPropertyTypes": true,
+
+    // 严格模式总开关：等价于同时开启 noImplicitAny / strictNullChecks /
+    //   strictFunctionTypes / strictBindCallApply / strictPropertyInitialization /
+    //   alwaysStrict / useUnknownInCatchVariables / noImplicitThis
+    // 枚举值： true | false
+    "strict": true,
+
+    // 是否原样保留 import 语法（不省略纯类型 import，不自动加 type 修饰符）
+    // 枚举值： true | false
+    // 当前为 false：允许 TS 自由省略仅类型用的 import，便于打包器兼容
+    "verbatimModuleSyntax": false,
+
+    // 单文件独立编译安全检查：保证每个文件可被单独编译(esbuild/swc/babel)而不出错，
+    // 例如禁止跨文件 const enum 复用、要求 export type 显式
+    // 枚举值： true | false
+    "isolatedModules": true,
+
+    // 检查未解析的副作用 import（import "xxx" 无导出且无法解析时报错）
+    // 枚举值： true | false
+    "noUncheckedSideEffectImports": true,
+
+    // 模块检测策略：决定 TS 如何判断一个文件是否为模块（含 import/export 即模块）
+    // 枚举值：
+    //   - "auto"   ：有 import/export 即视为模块，否则当作脚本
+    //   - "legacy" ：旧版行为，文件中的全局声明会污染全局命名空间
+    //   - "force"  ：强制所有文件视为模块（即使无 import/export），避免全局污染
+    "moduleDetection": "force",
+
+    // 跳过第三方 .d.ts 的类型检查，加快编译速度，避免依赖库类型 bug 阻塞项目
+    // 枚举值： true | false
+    "skipLibCheck": true
+  },
+  // 编译时排除的目录：不会被当作源文件参与编译
+  "exclude": ["node_modules", "dist"]
+}

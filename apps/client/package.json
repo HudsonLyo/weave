@@ -1,0 +1,23 @@
+{
+  "name": "@weave/client",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "dotenv -e ../../.env.dev -- nuxt dev",
+    "build": "dotenv -e ../../.env.prod -- nuxt build",
+    "generate": "dotenv -e ../../.env.prod -- nuxt generate",
+    "preview": "dotenv -e ../../.env.prod -- nuxt preview",
+    "postinstall": "nuxt prepare"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@weave/components": "workspace:*",
+    "@weave/types": "workspace:*",
+    "md-editor-v3": "^6.5.6",
+    "nuxt": "^4.5.2",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.41",
+    "vue-router": "^5.2.0"
+  }
+}

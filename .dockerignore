@@ -1,0 +1,41 @@
+# Node dependencies
+**/node_modules
+
+# Build outputs
+**/dist
+**/build
+
+# Tests
+**/coverage
+**/.nyc_output
+
+# Logs
+**/logs
+**/*.log
+
+# Misc
+**/.DS_Store
+**/.fleet
+**/.idea
+
+# Local env files
+.env
+.env.*
+!.env.example
+
+# temp directory
+**/.temp
+**/.tmp
+
+# Runtime data
+**/pids
+**/*.pid
+**/*.seed
+**/*.pid.lock
+
+# Nuxt dev/build outputs
+**/output
+**/.data
+**/.nuxt
+**/.nitro
+**/.cache

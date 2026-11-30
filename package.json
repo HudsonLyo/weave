@@ -1,0 +1,60 @@
+{
+  "name": "weave",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "",
+  "scripts": {
+    "client:dev": "pnpm --filter \"./apps/client\" run dev",
+    "admin:dev": "pnpm --filter \"./apps/admin\" run dev",
+    "server:dev": "pnpm --filter \"./apps/server\" run start:dev",
+    "client:build": "pnpm --filter \"./apps/client\" run build",
+    "admin:build": "pnpm --filter \"./apps/admin\" run build",
+    "server:build": "pnpm --filter \"./apps/server\" run build",
+    "lint:prettier": "prettier . --write \"**/*.{js,ts,vue,css,json,html}\"",
+    "lint:eslint": "eslint .",
+    "lint:cspell": "cspell lint \"**/*.{js,ts,vue,css,json,html}\"",
+    "build:apps": "pnpm --filter \"./apps/*\" run build",
+    "build:packages": "pnpm --filter \"./packages/*\" run build",
+    "commit": "git-cz"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "author": "HudsonLyo",
+  "license": "ISC",
+  "packageManager": "pnpm@12.4.1",
+  "engines": {
+    "node": ">=24.21.0",
+    "npm": ">=11.6.2",
+    "pnpm": ">=12.4.1"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.2.2",
+    "@commitlint/config-conventional": "^21.2.2",
+    "@cspell/dict-lorem-ipsum": "^4.0.5",
+    "@eslint/js": "^10.0.1",
+    "@nuxt/eslint-config": "^1.17.0",
+    "@nuxt/eslint-plugin": "^1.17.0",
+    "@tsdown/css": "^0.23.0",
+    "@types/node": "^26.2.0",
+    "commitizen": "^4.3.2",
+    "cspell": "^10.0.1",
+    "cz-git": "^1.13.2",
+    "dotenv-cli": "^11.0.0",
+    "eslint": "^10.8.1",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.6",
+    "eslint-plugin-vue": "^10.11.1",
+    "globals": "^17.11.0",
+    "lefthook": "^2.1.10",
+    "prettier": "3.9.6",
+    "tsdown": "^0.23.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.67.0",
+    "unplugin-vue": "^7.2.0",
+    "vue-tsc": "^3.3.11"
+  }
+}

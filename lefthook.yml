@@ -1,0 +1,11 @@
+pre-commit:
+  parallel: false
+  commands:
+    eslint:
+      run: pnpm lint:eslint
+      stage_fixed: true
+    prettier:
+      run: pnpm lint:prettier
+      stage_fixed: true
+    cspell:
+      run: pnpm lint:cspell

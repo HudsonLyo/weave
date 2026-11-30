@@ -1,0 +1,32 @@
+{
+  "import": ["@cspell/dict-lorem-ipsum/cspell-ext.json"],
+  "caseSensitive": false,
+  "dictionaries": ["custom-dictionary"],
+  "dictionaryDefinitions": [
+    {
+      "name": "custom-dictionary",
+      "path": "./.cspell/custom-dictionary.txt",
+      "addWords": true
+    }
+  ],
+  "ignorePaths": [
+    "node_modules",
+    "dist",
+    "build",
+    "packages",
+    ".nuxt",
+    ".cspell",
+    ".npmrc",
+    ".gitignore",
+    ".prettierrc",
+    ".prettierignore",
+    "eslint.config.ts",
+    "commitlint.config.js",
+    "lefthook.yml",
+    "package.json",
+    "pnpm-lock.yaml",
+    "pnpm-workspace.yaml",
+    "cspell.json",
+    "migrations"
+  ]
+}

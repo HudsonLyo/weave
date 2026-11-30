@@ -1,0 +1,51 @@
+{
+  "name": "server",
+  "version": "0.0.1",
+  "description": "",
+  "author": "",
+  "private": true,
+  "license": "UNLICENSED",
+  "type": "module",
+  "scripts": {
+    "build": "nest build",
+    "deploy": "nest deploy",
+    "start:dev": "dotenv -e ../../.env.dev -- nest start --watch",
+    "start:debug": "dotenv -e ../../.env.dev -- nest start --debug --watch",
+    "start:prod": "dotenv -e ../../.env.prod -- node dist/main",
+    "typeorm:dev": "dotenv -e ../../.env.dev -- tsx node_modules/typeorm/cli.js",
+    "typeorm:prod": "dotenv -e ../../.env.prod -- tsx node_modules/typeorm/cli.js",
+    "migration:generate": "pnpm typeorm:dev migration:generate -d src/config/data-source.config.ts",
+    "migration:revert": "pnpm typeorm:dev migration:revert -d src/config/data-source.config.ts",
+    "migration:run:dev": "pnpm typeorm:dev migration:run -d src/config/data-source.config.ts",
+    "migration:run:prod": "pnpm typeorm:prod migration:run -d src/config/data-source.config.ts"
+  },
+  "dependencies": {
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/config": "^12.0.0",
+    "@nestjs/core": "^12.0.1",
+    "@nestjs/jwt": "^12.0.3",
+    "@nestjs/mapped-types": "*",
+    "@nestjs/platform-express": "^12.0.1",
+    "@nestjs/throttler": "^6.8.0",
+    "@nestjs/typeorm": "^12.0.1",
+    "bcryptjs": "^3.0.3",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
+    "joi": "^18.2.9",
+    "mysql2": "^3.24.4",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1",
+    "typeorm": "^1.1.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^12.0.0",
+    "@nestjs/mau": "^0.2.6",
+    "@nestjs/schematics": "^12.0.0",
+    "@types/bcryptjs": "^3.0.0",
+    "@types/express": "^5.0.0",
+    "@types/node": "^24.0.0",
+    "@weave/types": "workspace:*",
+    "source-map-support": "^0.5.21",
+    "tsx": "^4.23.15"
+  }
+}

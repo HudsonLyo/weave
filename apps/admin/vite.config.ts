@@ -10,7 +10,6 @@ export default defineConfig((config) => {
 
   return {
     plugins: [vue(), tailwindcss()],
-    base: mode === "production" ? "/admin/" : "/",
     resolve: {
       alias: {
         "@": fileURLToPath(new URL("./src", import.meta.url)),

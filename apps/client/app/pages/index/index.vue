@@ -283,9 +283,8 @@ const latestItems = computed(() => {
 });
 
 const getFrameFile = async (index: number) => {
-  const assetsPath = "../../assets/frame/";
   const fileName = `frame_${(index + 1).toString().padStart(5, "0")}.webp`;
-  return new URL(`${assetsPath}${fileName}`, import.meta.url).href;
+  return `/frame/${fileName}`;
 };
 
 const initialize = async () => {

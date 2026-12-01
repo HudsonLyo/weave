@@ -74,6 +74,7 @@
                       </div>
                     </div>
                     <NuxtImg
+                      loading="lazy"
                       class="w-full h-full object-cover transition-transform"
                       :src="item.cover"
                     />
@@ -141,7 +142,11 @@
                 <div
                   class="w-[100px] h-[100px] rounded-full overflow-hidden border border-[var(--border)]"
                 >
-                  <NuxtImg class="w-full h-full object-cover" src="/images/avatar.webp" />
+                  <NuxtImg
+                    loading="lazy"
+                    class="w-full h-full object-cover"
+                    src="/images/avatar.webp"
+                  />
                 </div>
                 <div class="text-[var(--title-reversal)] text-xl font-bold">Hudson Lyo</div>
                 <div class="text-[var(--content-reversal)] text-sm text-center">

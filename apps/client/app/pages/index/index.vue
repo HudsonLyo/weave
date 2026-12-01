@@ -2,7 +2,7 @@
   <div id="index">
     <ClientOnly>
       <ScrollDriven
-        :frame-count="183"
+        :frame-count="92"
         :get-frame-file="getFrameFile"
         dashboard="/images/dashboard.webp"
       >

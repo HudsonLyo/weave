@@ -1,7 +1,7 @@
 <template>
   <div id="article">
     <section
-      class="relative h-[350px] bg-[url('https://images.pexels.com/photos/108792/pexels-photo-108792.jpeg')] bg-blend-darken bg-[var(--mask)]/40 bg-no-repeat bg-cover bg-center"
+      class="relative h-[350px] bg-[url('https://images.pexels.com/photos/108792/pexels-photo-108792.jpeg?h=480&w=720')] bg-blend-darken bg-[var(--mask)]/40 bg-no-repeat bg-cover bg-center"
     >
       <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
         <div class="lg:text-8xl text-6xl font-bold text-[var(--title)] mb-5">ARTICLE</div>

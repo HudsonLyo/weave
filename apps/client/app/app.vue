@@ -34,7 +34,7 @@
         :social-items="menu.social"
       >
         <DitherVeil
-          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
+          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?w=280&auto=format&fit=crop"
           ink-color="#0A0A0A"
         />
       </StaggeredMenu>

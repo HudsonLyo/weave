@@ -114,7 +114,7 @@
     </section>
 
     <section
-      class="relative bg-fixed bg-no-repeat bg-cover bg-[url('https://images.pexels.com/photos/461934/pexels-photo-461934.jpeg')] p-20"
+      class="relative bg-fixed bg-no-repeat bg-cover bg-[url('https://images.pexels.com/photos/461934/pexels-photo-461934.jpeg?h=480&w=720')] p-20"
     >
       <div class="w-full max-w-[1600px] mx-auto grid md:grid-cols-4 grid-cols-2 gap-20">
         <div
@@ -192,7 +192,7 @@
         <ClientOnly>
           <div class="h-[450px] flex justify-center items-center">
             <TearTicket
-              image="https://images.pexels.com/photos/157252/pexels-photo-157252.jpeg"
+              image="https://images.pexels.com/photos/157252/pexels-photo-157252.jpeg?h=200&w=280"
               orientation="horizontal"
               :width="550"
               :stub-size="190"

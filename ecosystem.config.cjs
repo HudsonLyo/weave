@@ -4,13 +4,13 @@ module.exports = {
       name: "weave-server",
       cwd: "./apps/server",
       script: "dist/main.js",
-      env: { NODE_ENV: "production" },
+      node_args: "--env-file=../../.env.prod",
     },
     {
       name: "weave-client",
       cwd: "./apps/client",
       script: ".output/server/index.mjs",
-      env: { NODE_ENV: "production", NITRO_PORT: "8080" },
+      node_args: "--env-file=../../.env.prod",
     },
   ],
 };

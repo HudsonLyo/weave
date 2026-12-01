@@ -37,19 +37,19 @@ export interface TearTicketProps {
   className?: string;
 }
 
-export interface Point {
+export interface TearTicketPoint {
   x: number;
   y: number;
 }
 
-export interface Bridge extends Point {
+export interface Bridge extends TearTicketPoint {
   y0: number;
   y1: number;
   mid: number;
   pts: number[][];
 }
 
-export interface End extends Point {
+export interface End extends TearTicketPoint {
   v: number;
 }
 
@@ -72,11 +72,11 @@ export interface Sim {
   phase: Phase;
   id: number | null;
   sign: number;
-  hinge: Point;
+  hinge: TearTicketPoint;
   hingeV: number;
-  grab: Point;
-  start: Point;
-  point: Point;
+  grab: TearTicketPoint;
+  start: TearTicketPoint;
+  point: TearTicketPoint;
   a0: number;
   theta: number;
   thetaV: number;

@@ -85,7 +85,13 @@
 <script setup lang="ts">
 import { useReducedMotion, useSpring } from "motion-v";
 import { computed, onBeforeUnmount, onMounted, ref, watch, type CSSProperties } from "vue";
-import type { TearTicketProps, TearTicketGeometry, Point, Bridge, Sim } from "./TearTicket";
+import type {
+  TearTicketProps,
+  TearTicketGeometry,
+  TearTicketPoint,
+  Bridge,
+  Sim,
+} from "./TearTicket";
 
 const TILT_SPRING = { stiffness: 220, damping: 24, mass: 0.6 };
 const GRAVITY = 2400;
@@ -126,7 +132,8 @@ const buildGeometry = (
   const span = cross - 2 * notch;
   const bridge = Math.max(2, (span - n * hole) / (n + 1));
   const random = noise(n * 7919 + Math.round(cross));
-  const at = (u: number, v: number): Point => (vertical ? { x: v, y: u } : { x: u, y: v });
+  const at = (u: number, v: number): TearTicketPoint =>
+    vertical ? { x: v, y: u } : { x: u, y: v };
   const pt = (u: number, v: number) => (vertical ? `${f(v)},${f(u)}` : `${f(u)},${f(v)}`);
   const arc = (r: number, sweep: number, u: number, v: number) =>
     `A${f(r)},${f(r)} 0 0 ${vertical ? 1 - sweep : sweep} ${pt(u, v)}`;
@@ -532,7 +539,7 @@ onBeforeUnmount(() => {
   tiltY.stop();
 });
 
-const local = (e: PointerEvent): Point => {
+const local = (e: PointerEvent): TearTicketPoint => {
   const r = stageRef.value!.getBoundingClientRect();
   const k = r.width / props.width || 1;
   return { x: (e.clientX - r.left) / k, y: (e.clientY - r.top) / k };

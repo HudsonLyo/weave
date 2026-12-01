@@ -11,30 +11,34 @@
       @complete="setState('isLanding', false)"
     />
 
-    <PageTransition
-      ref="page-transition"
-      :z-index="100"
-      :rows="4"
-      title="WEAVE"
-      block-color="#000"
-      title-color="#fff"
-      title-size="7rem"
-    />
-
-    <StaggeredMenu
-      logo-url="/favicon.ico"
-      accent-color="#a3a3a3"
-      position="top"
-      open-menu-button-color="#fff"
-      :colors="['#0a0a0a']"
-      :items="menu.items"
-      :social-items="menu.social"
-    >
-      <DitherVeil
-        src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
-        ink-color="#0A0A0A"
+    <ClientOnly>
+      <PageTransition
+        ref="page-transition"
+        :z-index="100"
+        :rows="4"
+        title="WEAVE"
+        block-color="#000"
+        title-color="#fff"
+        title-size="7rem"
       />
-    </StaggeredMenu>
+    </ClientOnly>
+
+    <ClientOnly>
+      <StaggeredMenu
+        logo-url="/favicon.ico"
+        accent-color="#a3a3a3"
+        position="top"
+        open-menu-button-color="#fff"
+        :colors="['#0a0a0a']"
+        :items="menu.items"
+        :social-items="menu.social"
+      >
+        <DitherVeil
+          src="https://images.unsplash.com/photo-1737071371043-761e02b1ef95?q=80&w=1400&auto=format&fit=crop"
+          ink-color="#0A0A0A"
+        />
+      </StaggeredMenu>
+    </ClientOnly>
 
     <GlowCursor color="#d35fff" :linger="0.3" theme="light">
       <main>
@@ -85,8 +89,16 @@ const { setState } = usePageState();
 
 const menu = ref({
   items: [
-    { label: "HOME", ariaLabel: "HOME", navigate: () => navigateTo("/") },
-    { label: "CATEGORY", ariaLabel: "CATEGORY", navigate: () => navigateTo("/category") },
+    {
+      label: "HOME",
+      ariaLabel: "HOME",
+      navigate: async () => await navigateTo("/"),
+    },
+    {
+      label: "CATEGORY",
+      ariaLabel: "CATEGORY",
+      navigate: async () => await navigateTo("/category"),
+    },
   ],
   social: [
     { label: "GitHub", link: "https://github.com/HudsonLyo" },

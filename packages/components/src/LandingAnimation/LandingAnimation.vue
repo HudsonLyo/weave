@@ -138,7 +138,10 @@ const createSplitText = () => {
 };
 
 const initAnimation = () => {
-  const isMobile = window.innerWidth <= 1000;
+  const isMobile = window.innerWidth <= 600;
+  const isTablet = !isMobile && window.innerWidth <= 1000;
+  const responsive = (mobile: string, tablet: string, desktop: string) =>
+    isMobile ? mobile : isTablet ? tablet : desktop;
 
   gsap.set(
     [".split-overlay .intro-title .first-char span", ".split-overlay .outro-title .char span"],
@@ -146,15 +149,15 @@ const initAnimation = () => {
   );
 
   gsap.set(".split-overlay .intro-title .first-char", {
-    x: isMobile ? "7.5rem" : "18rem",
-    y: isMobile ? "-1rem" : "-2.75rem",
+    x: responsive("5.5rem", "9.5rem", "20rem"),
+    y: responsive("-0.6rem", "-1rem", "-2.75rem"),
     fontWeight: "900",
     scale: 0.75,
   });
 
   gsap.set(".split-overlay .outro-title .char", {
-    x: isMobile ? "-3rem" : "-8rem",
-    fontSize: isMobile ? "6rem" : "14rem",
+    x: responsive("-4.8rem", "-2rem", "-7rem"),
+    fontSize: responsive("3.6rem", "6rem", "14rem"),
     fontWeight: "500",
   });
 
@@ -207,7 +210,7 @@ const initAnimation = () => {
     .to(
       ".preloader .intro-title .first-char",
       {
-        x: isMobile ? "10rem" : "24.25rem",
+        x: responsive("7rem", "12rem", "26.25rem"),
         duration: 1,
       },
       3.5,
@@ -215,7 +218,7 @@ const initAnimation = () => {
     .to(
       ".preloader .outro-title .char",
       {
-        x: isMobile ? "-3rem" : "-8rem",
+        x: responsive("-4.8rem", "-2rem", "-7rem"),
         duration: 1,
       },
       3.5,
@@ -223,8 +226,8 @@ const initAnimation = () => {
     .to(
       ".preloader .intro-title .first-char",
       {
-        x: isMobile ? "7.5rem" : "18rem",
-        y: isMobile ? "-1rem" : "-2.75rem",
+        x: responsive("5.5rem", "9.5rem", "20rem"),
+        y: responsive("-0.6rem", "-1rem", "-2.75rem"),
         fontWeight: "900",
         scale: 0.75,
         duration: 0.75,
@@ -234,8 +237,8 @@ const initAnimation = () => {
     .to(
       ".preloader .outro-title .char",
       {
-        x: isMobile ? "-3rem" : "-8rem",
-        fontSize: isMobile ? "6rem" : "14rem",
+        x: responsive("-4.8rem", "-2rem", "-7rem"),
+        fontSize: responsive("3.6rem", "6rem", "14rem"),
         fontWeight: "500",
         duration: 0.75,
         onComplete: () => {
@@ -399,6 +402,21 @@ p {
 
   .outro-title {
     left: calc(50% + 4rem);
+  }
+
+  .intro-title :deep(.char),
+  .outro-title :deep(.char) {
+    margin-top: 0.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .outro-title {
+    left: calc(50% + 6rem);
   }
 
   .intro-title :deep(.char),

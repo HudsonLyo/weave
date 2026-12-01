@@ -1031,7 +1031,7 @@ const mode = computed(() => props.blendMode || (props.theme === "light" ? "norma
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
+  /* overflow: hidden; */
 }
 
 .glow-cursor__canvas {

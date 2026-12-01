@@ -76,7 +76,7 @@ Key variables:
 | `JWT_SECRET` / `JWT_EXPIRES_IN`              | JWT secret and expiry                                         |
 | `NITRO_PORT`                                 | Client port                                                   |
 | `VITE_PORT`                                  | Admin port                                                    |
-| `SERVER_PORT`                                | Server port                                                   |  
+| `SERVER_PORT`                                | Server port                                                   |
 | `CLIENT_CORS_ORIGINS` / `ADMIN_CORS_ORIGINS` | CORS allowlists                                               |
 | `ADMIN_USERNAME` / `ADMIN_PASSWORD`          | Admin dashboard credentials                                   |
 

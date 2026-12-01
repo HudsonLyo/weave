@@ -11,6 +11,7 @@
     "postinstall": "nuxt prepare"
   },
   "dependencies": {
+    "@nuxt/image": "2.2.1",
     "@tailwindcss/vite": "^4.3.3",
     "@weave/components": "workspace:*",
     "@weave/types": "workspace:*",

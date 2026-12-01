@@ -876,6 +876,9 @@ onBeforeUnmount(() => {
     left: 0;
     right: 0;
   }
+  .sm-scope .sm-panel-menu {
+    width: 100%;
+  }
   .sm-scope .sm-panel-content {
     display: none;
   }
@@ -886,6 +889,9 @@ onBeforeUnmount(() => {
     width: 100%;
     left: 0;
     right: 0;
+  }
+  .sm-scope .sm-panel-menu {
+    width: 100%;
   }
   .sm-scope .sm-panel-content {
     display: none;

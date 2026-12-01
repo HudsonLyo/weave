@@ -10,35 +10,20 @@
     </section>
 
     <div class="p-10 box-border relative">
-      <div class="absolute inset-0">
-        <Lightfall
-          :streak-width="0.2"
-          :speed="0.3"
-          :background-glow="0"
-          :mouse-interaction="false"
-        />
-      </div>
+      <ClientOnly>
+        <div class="absolute inset-0">
+          <Lightfall
+            :streak-width="0.2"
+            :speed="0.3"
+            :background-glow="0"
+            :mouse-interaction="false"
+          />
+        </div>
+      </ClientOnly>
 
       <div class="relative max-w-[1400px] mx-auto z-10">
         <div class="flex gap-5">
           <div class="sticky top-[20px] min-w-[250px] max-w-[250px] h-fit xl:block hidden">
-            <!-- <div class="bg-[var(--surface)] rounded-lg p-2 mb-5">
-              <div
-                class="font-bold border-b border-[var(--division)] py-2 mb-2 text-[var(--title-reversal)]"
-              >
-                CATEGORY
-              </div>
-              <div class="overscroll-contain flex flex-col gap-2 max-h-[300px] overflow-auto">
-                <div
-                  v-for="i in 12"
-                  :key="i"
-                  class="cursor-pointer p-2 rounded-lg hover:bg-[var(--mask)]/10 text-[var(--content-reversal)"
-                >
-                  分类{{ i }}
-                </div>
-              </div>
-            </div> -->
-
             <div v-if="recommend.list.length" class="bg-[var(--surface)] rounded-lg p-2">
               <div
                 class="font-bold border-b border-[var(--division)] py-2 mb-2 text-[var(--title-reversal)]"
@@ -147,3 +132,24 @@ const initialize = async () => {
 await initialize();
 onNuxtReady(() => reportArticleView());
 </script>
+
+<style scoped>
+:deep(.md-editor-catalog-link span) {
+  color: var(--tip-reversal);
+}
+
+:deep(.md-editor-catalog-link span:hover) {
+  color: var(--content-reversal);
+}
+
+:deep(.md-editor-catalog-active > span) {
+  color: var(--title-reversal);
+  font-weight: 600;
+}
+
+:deep(.md-editor-catalog-indicator) {
+  width: 2px;
+  border-radius: 1px;
+  background-color: var(--title-reversal);
+}
+</style>

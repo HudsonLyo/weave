@@ -30,7 +30,7 @@
             class="rounded-full overflow-hidden px-5 py-3 bg-[var(--surface)]/10 text-[var(--content)] flex items-center gap-2 mb-6"
           >
             <div class="w-[18px] h-[18px]">
-              <img class="w-full h-full object-cover" src="~/assets/icon/search.svg" />
+              <NuxtImg class="w-full h-full object-cover" src="/icons/search.svg" />
             </div>
             <input
               v-model="category.keyword"
@@ -70,10 +70,10 @@
                       class="absolute inset-0 opacity-0 transition-opacity group-hover/article:opacity-100 bg-[var(--mask)]/60 flex items-center justify-center"
                     >
                       <div class="w-[45px] h-[45px]">
-                        <img class="w-full h-full object-cover" src="~/assets/icon/right.svg" />
+                        <NuxtImg class="w-full h-full object-cover" src="/icons/right.svg" />
                       </div>
                     </div>
-                    <img
+                    <NuxtImg
                       class="w-full h-full object-cover transition-transform"
                       :src="item.cover"
                     />
@@ -135,15 +135,13 @@
 
         <div class="grow-0 shrink-0 lg:block hidden w-[250px]">
           <div class="rounded-lg overflow-hidden mb-5">
-            <div
-              class="h-[100px] bg-[url('~/assets/image/code.webp')] bg-cover bg-center bg-no-repeat"
-            />
+            <div class="h-[100px] bg-[url('/images/code.webp')] bg-cover bg-center bg-no-repeat" />
             <div class="bg-[var(--surface)]">
               <div class="flex flex-col items-center -translate-y-[50px]">
                 <div
                   class="w-[100px] h-[100px] rounded-full overflow-hidden border border-[var(--border)]"
                 >
-                  <img class="w-full h-full object-cover" src="~/assets/image/avatar.webp" />
+                  <NuxtImg class="w-full h-full object-cover" src="/images/avatar.webp" />
                 </div>
                 <div class="text-[var(--title-reversal)] text-xl font-bold">Hudson Lyo</div>
                 <div class="text-[var(--content-reversal)] text-sm text-center">
@@ -166,7 +164,7 @@
               <template v-for="(item, index) in latest.list" :key="`latest-${item.id}`">
                 <NuxtLink :to="`/article/${item.id}`">
                   <div
-                    class="cursor-pointer hover:bg-[var(--mask)]/10 p-2 rounded-lg text-[var(--content-reversal)"
+                    class="cursor-pointer truncate hover:bg-[var(--mask)]/10 p-2 rounded-lg text-[var(--content-reversal)"
                   >
                     {{ index + 1 }}. {{ item.title }}
                   </div>

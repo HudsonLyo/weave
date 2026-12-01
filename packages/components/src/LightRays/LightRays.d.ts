@@ -1,3 +1,5 @@
+import type { CSSProperties } from "vue";
+
 export type RaysOrigin =
   | "top-center"
   | "top-left"
@@ -14,40 +16,64 @@ export interface LightRaysProps {
   raysSpeed?: number;
   lightSpread?: number;
   rayLength?: number;
+  rayDensity?: number;
+  tilt?: number;
+  raySharpness?: number;
+  glow?: number;
+  haze?: number;
+  atmosphere?: number;
+  intensity?: number;
   pulsating?: boolean;
   fadeDistance?: number;
   saturation?: number;
   followMouse?: boolean;
   mouseInfluence?: number;
+  cursorShadow?: boolean;
+  clickPulse?: boolean;
   noiseAmount?: number;
   distortion?: number;
+  intro?: boolean;
+  lightMode?: boolean;
+  opacity?: number;
+  maxDevicePixelRatio?: number;
   className?: string;
+  style?: CSSProperties;
 }
 
-export interface MousePosition {
-  x: number;
-  y: number;
+export interface Origin {
+  anchor: number[];
+  dir: number[];
 }
 
-export interface AnchorAndDirection {
-  anchor: [number, number];
-  dir: [number, number];
+export interface LightRaysSettings {
+  origin: Origin;
+  color: number[];
+  speed: number;
+  spread: number;
+  length: number;
+  density: number;
+  tilt: number;
+  sharpness: number;
+  glow: number;
+  haze: number;
+  atmosphere: number;
+  intensity: number;
+  pulsating: boolean;
+  fade: number;
+  saturation: number;
+  follow: boolean;
+  influence: number;
+  cursorShadow: boolean;
+  clickPulse: boolean;
+  noise: number;
+  distortion: number;
+  intro: boolean;
+  light: boolean;
+  opacity: number;
+  maxRatio: number;
 }
 
-export interface WebGLUniforms {
-  iTime: { value: number };
-  iResolution: { value: [number, number] };
-  rayPos: { value: [number, number] };
-  rayDir: { value: [number, number] };
-  raysColor: { value: [number, number, number] };
-  raysSpeed: { value: number };
-  lightSpread: { value: number };
-  rayLength: { value: number };
-  pulsating: { value: number };
-  fadeDistance: { value: number };
-  saturation: { value: number };
-  mousePos: { value: [number, number] };
-  mouseInfluence: { value: number };
-  noiseAmount: { value: number };
-  distortion: { value: number };
+export interface LightRaysProgram {
+  program: WebGLProgram;
+  uniforms: Record<string, WebGLUniformLocation | null>;
 }

@@ -1,7 +1,11 @@
 <template>
   <div id="index">
     <ClientOnly>
-      <ScrollDriven :frame-count="366" :get-frame-file="getFrameFile" :dashboard="dashboard">
+      <ScrollDriven
+        :frame-count="183"
+        :get-frame-file="getFrameFile"
+        dashboard="/images/dashboard.webp"
+      >
         <template v-if="!(getState('isLanding') || getState('isTransitioning'))" #header>
           <div class="flex flex-col justify-center items-center">
             <TechText
@@ -35,7 +39,14 @@
 
     <section class="relative w-full h-[800px] bg-[var(--bg-1)]">
       <ClientOnly>
-        <LightRays pulsating rays-color="#969696" />
+        <LightRays
+          :click-pulse="false"
+          :follow-mouse="false"
+          :distortion="0.2"
+          :haze="0.5"
+          pulsating
+          rays-color="#969696"
+        />
       </ClientOnly>
 
       <div class="absolute inset-0 flex justify-center items-center gap-5">
@@ -55,21 +66,33 @@
                 class="w-[40px] h-[40px] cursor-pointer transition-transform hover:translate-y-[-5px]"
               >
                 <a href="https://space.bilibili.com/240789982" target="_blank">
-                  <img class="w-full h-full object-cover" src="~/assets/icon/bilibili.svg" />
+                  <NuxtImg
+                    class="w-full h-full object-cover"
+                    src="/icons/bilibili.svg"
+                    loading="lazy"
+                  />
                 </a>
               </div>
               <div
                 class="w-[40px] h-[40px] cursor-pointer transition-transform hover:translate-y-[-5px]"
               >
                 <a href="https://gitee.com/lyo080" target="_blank">
-                  <img class="w-full h-full object-cover" src="~/assets/icon/gitee.svg" />
+                  <NuxtImg
+                    class="w-full h-full object-cover"
+                    src="/icons/gitee.svg"
+                    loading="lazy"
+                  />
                 </a>
               </div>
               <div
                 class="w-[40px] h-[40px] cursor-pointer transition-transform hover:translate-y-[-5px]"
               >
                 <a href="https://github.com/HudsonLyo" target="_blank">
-                  <img class="w-full h-full object-cover" src="~/assets/icon/github.svg" />
+                  <NuxtImg
+                    class="w-full h-full object-cover"
+                    src="/icons/github.svg"
+                    loading="lazy"
+                  />
                 </a>
               </div>
             </div>
@@ -82,8 +105,8 @@
               title="Frontend Developer"
               handle="lyo080"
               status="Available"
-              :avatar-url="avatar"
-              :icon-url="code"
+              avatar-url="/images/avatar.webp"
+              icon-url="/images/code.webp"
             />
           </div>
         </div>
@@ -99,9 +122,7 @@
           :key="item.key"
           class="flex justify-center items-center flex-col gap-2"
         >
-          <div class="w-[40px] h-[40px]">
-            <img class="w-full h-full object-cover" :src="item.icon" />
-          </div>
+          <NuxtImg class="w-[40px] h-[40px] object-cover" :src="item.icon" loading="lazy" />
           <CountUp :to="item.count" class-name="text-3xl font-bold text-[var(--title)]" />
           <span class="text-sm text-[var(--title)]">{{ item.label }}</span>
         </div>
@@ -138,21 +159,23 @@
             An investment in knowledge pays the best interest.
           </span>
         </div>
-        <div class="h-[500px]">
-          <CircularGallery
-            :items="[
-              { image: html, text: 'HTML' },
-              { image: css, text: 'CSS' },
-              { image: javascript, text: 'JavaScript' },
-              { image: typescript, text: 'TypeScript' },
-              { image: vue, text: 'Vue' },
-              { image: nuxt, text: 'Nuxt' },
-              { image: nest, text: 'Nest' },
-            ]"
-            :bend="1"
-            :scroll-ease="0.02"
-          />
-        </div>
+        <ClientOnly>
+          <div class="h-[500px]">
+            <CircularGallery
+              :items="[
+                { image: '/images/html.webp', text: 'HTML' },
+                { image: '/images/css.webp', text: 'CSS' },
+                { image: '/images/javascript.webp', text: 'JavaScript' },
+                { image: '/images/typescript.webp', text: 'TypeScript' },
+                { image: '/images/vue.webp', text: 'Vue' },
+                { image: '/images/nuxt.webp', text: 'Nuxt' },
+                { image: '/images/nest.webp', text: 'Nest' },
+              ]"
+              :bend="1"
+              :scroll-ease="0.02"
+            />
+          </div>
+        </ClientOnly>
       </div>
     </section>
 
@@ -232,20 +255,6 @@ import {
   TearTicket,
   SplitFlapText,
 } from "@weave/components";
-import avatar from "~/assets/image/avatar.webp";
-import code from "~/assets/image/code.webp";
-import view from "~/assets/icon/view.svg";
-import visit from "~/assets/icon/visit.svg";
-import person from "~/assets/icon/person.svg";
-import article from "~/assets/icon/article.svg";
-import dashboard from "~/assets/image/dashboard.webp";
-import html from "~/assets/image/html.webp";
-import css from "~/assets/image/css.webp";
-import javascript from "~/assets/image/javascript.webp";
-import typescript from "~/assets/image/typescript.webp";
-import vue from "~/assets/image/vue.webp";
-import nuxt from "~/assets/image/nuxt.webp";
-import nest from "~/assets/image/nest.webp";
 import { fetchArticleLatest } from "~/apis/article";
 import { fetchStatisticsMerge } from "~/apis/statistics";
 
@@ -267,10 +276,10 @@ const statistics = ref<
     label: string;
   }[]
 >([
-  { key: "visitors", count: 0, icon: person, label: "访客量" },
-  { key: "visits", count: 0, icon: visit, label: "访问量" },
-  { key: "articles", count: 0, icon: article, label: "文章量" },
-  { key: "views", count: 0, icon: view, label: "浏览量" },
+  { key: "visitors", count: 0, icon: "/icons/person.svg", label: "访客量" },
+  { key: "visits", count: 0, icon: "/icons/visit.svg", label: "访问量" },
+  { key: "articles", count: 0, icon: "/icons/article.svg", label: "文章量" },
+  { key: "views", count: 0, icon: "/icons/view.svg", label: "浏览量" },
 ]);
 
 const latestItems = computed(() => {
@@ -284,7 +293,7 @@ const latestItems = computed(() => {
 
 const getFrameFile = async (index: number) => {
   const fileName = `frame_${(index + 1).toString().padStart(5, "0")}.webp`;
-  return `/frame/${fileName}`;
+  return `/frames/${fileName}`;
 };
 
 const initialize = async () => {

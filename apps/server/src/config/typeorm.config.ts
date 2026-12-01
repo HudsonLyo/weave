@@ -18,5 +18,6 @@ export default TypeOrmModule.forRootAsync({
     entities: [CategoryEntity, ArticleEntity, VisitEntity, UserEntity],
     synchronize: false,
     logging: configService.get("NODE_ENV") === "development",
+    extra: { allowPublicKeyRetrieval: true },
   }),
 });

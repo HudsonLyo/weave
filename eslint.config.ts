@@ -23,6 +23,15 @@ export default defineConfig([
     },
   },
 
+  /* CJS 配置文件（如 ecosystem.config.cjs） */
+  {
+    files: ["**/*.cjs"],
+    languageOptions: {
+      sourceType: "commonjs",
+      globals: { ...globals.node },
+    },
+  },
+
   /* Client 配置 */
   {
     ignores: [...commonIgnores, ".nuxt", ".output"],

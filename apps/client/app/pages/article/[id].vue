@@ -88,6 +88,8 @@ import "md-editor-v3/lib/preview.css";
 import { fetchArticleDetail, fetchArticleRecommend, articleView } from "~/apis/article";
 import { Lightfall } from "@weave/components";
 
+definePageMeta({ key: (route) => route.fullPath });
+
 const article = ref<Article>({
   id: 0,
   categoryId: 0,

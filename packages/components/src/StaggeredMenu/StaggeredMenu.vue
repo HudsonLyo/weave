@@ -665,6 +665,7 @@ onBeforeUnmount(() => {
   box-sizing: border-box;
   z-index: 10;
   pointer-events: auto;
+  overflow: hidden;
 }
 
 .sm-scope [data-position="left"] .staggered-menu-panel {

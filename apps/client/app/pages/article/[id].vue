@@ -118,7 +118,7 @@ const reportArticleView = async () => {
 const initialize = async () => {
   const id = Number(useRoute().params.id);
   const count = recommend.value.count;
-  const { data: initData, error } = await useAsyncData(async () => {
+  const { data: initData, error } = await useAsyncData(`article-${id}`, async () => {
     const [recommendRes, detailRes] = await Promise.all([
       fetchArticleRecommend({ id, count }),
       fetchArticleDetail({ id }),
@@ -128,7 +128,7 @@ const initialize = async () => {
   if (error.value) createError(error.value);
   const { recommendRes, detailRes } = initData.value || {};
   recommend.value.list = recommendRes?.data || [];
-  article.value = Object.assign(article.value, detailRes?.data);
+  article.value = detailRes?.data || article.value;
 };
 
 await initialize();

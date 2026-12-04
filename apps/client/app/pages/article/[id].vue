@@ -36,7 +36,7 @@
                 <template v-for="(item, index) in recommend.list" :key="`recommend-${item.id}`">
                   <NuxtLink :to="`/article/${item.id}`">
                     <div
-                      class="cursor-pointer hover:bg-[var(--mask)]/10 p-2 rounded-lg text-[var(--content-reversal)"
+                      class="cursor-pointer truncate hover:bg-[var(--mask)]/10 p-2 rounded-lg text-[var(--content-reversal)"
                     >
                       {{ index + 1 }}. {{ item.title }}
                     </div>
